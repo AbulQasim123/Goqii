@@ -6,7 +6,7 @@
 
 ## Assessment Completion Status
 
-Based on the [GOQii Practical Assessment PDF](https://github.com/AbulQasim123/GoqiiTaskManager), here is the task-by-task breakdown:
+Based on the [GOQii Practical Assessment PDF](https://github.com/AbulQasim123/Goqii), here is the task-by-task breakdown:
 
 | Task       | Title                                | Status                                   | Notes                                                                                                     |
 | ---------- | ------------------------------------ | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
@@ -20,9 +20,84 @@ Based on the [GOQii Practical Assessment PDF](https://github.com/AbulQasim123/Go
 
 ---
 
-## 🔷 Project 1: PERN Stack — Node.js + Express + PostgreSQL
 
-> **Corresponds to Task 5 (Bonus):** Re-implemented the full backend using Node.js/Express + PostgreSQL to demonstrate cross-stack proficiency.
+## Project 1: PHPWithReact — Laravel 12 + MySQL
+
+> **Corresponds to Tasks 1–3 (Core):** Primary implementation using PHP/Laravel + MySQL as required by the job description.
+
+### Tech Stack
+
+#### Backend
+
+| Technology               | Purpose                                            |
+| ------------------------ | -------------------------------------------------- |
+| **Laravel 12**           | PHP web framework                                  |
+| **PHP**                  | Server-side language                               |
+| **MySQL**                | Relational database                                |
+| **Eloquent ORM**         | Database ORM                                       |
+| **JWT Auth**             | `php-open-source-saver/jwt-auth` package           |
+| **Laravel CORS**         | `fruitcake/laravel-cors` for cross-origin handling |
+| **Migrations & Seeders** | Database versioning & test data                    |
+| **Middleware**           | Role-based route protection                        |
+
+#### Frontend
+
+| Technology           | Purpose                 |
+| -------------------- | ----------------------- |
+| **React 18**         | UI library              |
+| **Vite**             | Build tool & dev server |
+| **React Router DOM** | Client-side routing     |
+| **Axios**            | HTTP client             |
+| **Bootstrap 5**      | CSS framework           |
+
+### Key Features
+
+- ✓ **JWT Authentication** — Token-based auth with Laravel JWT package
+- ✓ **Role-Based Access Control** — Admin vs User via custom `CheckRole` middleware
+- ✓ **Task CRUD** — Full Create, Read, Update, Delete with pagination & status filtering
+- ✓ **Dashboard Statistics** — Task analytics endpoint (`/api/tasks/stats`)
+- ✓ **Optimized Database** — Indexed migrations (`user_id+status`, `due_date`, `priority`)
+- ✓ **Responsive Sidebar Layout** — Bootstrap 5 admin panel
+- ✓ **CORS Handling** — Properly configured for React frontend communication
+- ✓ **Database Seeding** — Pre-populated admin & user accounts
+
+
+### Setup Instructions
+
+```bash
+# 1. Clone & navigate
+cd PHPWithReact
+
+# 2. Backend setup
+cd backend
+composer install
+composer require php-open-source-saver/jwt-auth
+composer require fruitcake/laravel-cors
+php artisan vendor:publish --provider="PHPOpenSourceSaver\JWTAuth\Providers\LaravelServiceProvider"
+php artisan jwt:secret
+cp .env.example .env
+php artisan key:generate
+# Configure DB credentials in .env
+php artisan migrate --seed
+php artisan serve --host=0.0.0.0 --port=8000   # Runs on http://localhost:8000
+
+# 3. Frontend setup
+cd ../frontend
+npm install
+# Configure .env (VITE_API_URL=http://localhost:8000/api)
+npm run dev          # Runs on http://localhost:5173
+```
+
+### Default Credentials
+
+- **Admin:** `admin@goqii.com` / `password123`
+- **User:** `user@goqii.com` / `password123`
+
+---
+
+## 🔷 Project 2: PERN Stack — Node.js + Express + REACT + PostgreSQL
+
+> **Corresponds to Task 5 (Bonus):** Re-implemented the full backend using Node.js/Express + React + PostgreSQL to demonstrate cross-stack proficiency.
 
 ### Tech Stack
 
@@ -69,36 +144,6 @@ Based on the [GOQii Practical Assessment PDF](https://github.com/AbulQasim123/Go
 - ✓ **Rate Limiting** — 100 requests per 15 minutes window
 - ✓ **Security Headers** — Helmet protection
 
-### Project Structure (PERN)
-
-```
-PERN/
-├── backend/
-│   ├── src/
-│   │   ├── config/           # Database & Mail config
-│   │   ├── controllers/      # Auth, Task, AuditLog, PasswordReset
-│   │   ├── middleware/       # Auth middleware, Error Handler
-│   │   ├── models/           # User, Task, AuditLog, PasswordReset
-│   │   ├── routes/           # API route definitions
-│   │   ├── utils/            # ApiError, asyncHandler, auditLogger, jwtHelper
-│   │   └── views/emails/     # EJS email templates
-│   ├── .env
-│   ├── server.js
-│   └── package.json
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/       # Navbar, Sidebar
-│   │   ├── pages/            # Login, Register, Dashboard, Tasks, AuditLog, etc.
-│   │   ├── context/          # AuthContext, ToastContext
-│   │   ├── services/         # API service layer
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── .env
-│   └── package.json
-│
-└── GOQii Task Manager - Laravel 12 JWT API.postman_collection.json
-```
 
 # ⚠️ Setup & Testing Notes
 
@@ -122,115 +167,6 @@ npm run dev          # Runs on http://localhost:5000
 cd ../frontend
 npm install
 # Configure .env (VITE_API_URL=http://localhost:5000/api)
-npm run dev          # Runs on http://localhost:5173
-```
-
-### Default Credentials
-
-- **Admin:** `admin@goqii.com` / `password123`
-- **User:** `user@goqii.com` / `password123`
-
----
-
-## Project 2: PHPWithReact — Laravel 12 + MySQL
-
-> **Corresponds to Tasks 1–3 (Core):** Primary implementation using PHP/Laravel + MySQL as required by the job description.
-
-### Tech Stack
-
-#### Backend
-
-| Technology               | Purpose                                            |
-| ------------------------ | -------------------------------------------------- |
-| **Laravel 12**           | PHP web framework                                  |
-| **PHP**                  | Server-side language                               |
-| **MySQL**                | Relational database                                |
-| **Eloquent ORM**         | Database ORM                                       |
-| **JWT Auth**             | `php-open-source-saver/jwt-auth` package           |
-| **Laravel CORS**         | `fruitcake/laravel-cors` for cross-origin handling |
-| **Migrations & Seeders** | Database versioning & test data                    |
-| **Middleware**           | Role-based route protection                        |
-
-#### Frontend
-
-| Technology           | Purpose                 |
-| -------------------- | ----------------------- |
-| **React 18**         | UI library              |
-| **Vite**             | Build tool & dev server |
-| **React Router DOM** | Client-side routing     |
-| **Axios**            | HTTP client             |
-| **Bootstrap 5**      | CSS framework           |
-
-### Key Features
-
-- ✓ **JWT Authentication** — Token-based auth with Laravel JWT package
-- ✓ **Role-Based Access Control** — Admin vs User via custom `CheckRole` middleware
-- ✓ **Task CRUD** — Full Create, Read, Update, Delete with pagination & status filtering
-- ✓ **Dashboard Statistics** — Task analytics endpoint (`/api/tasks/stats`)
-- ✓ **Optimized Database** — Indexed migrations (`user_id+status`, `due_date`, `priority`)
-- ✓ **Responsive Sidebar Layout** — Bootstrap 5 admin panel
-- ✓ **CORS Handling** — Properly configured for React frontend communication
-- ✓ **Database Seeding** — Pre-populated admin & user accounts
-
-### Project Structure (PHPWithReact)
-
-```
-PHPWithReact/
-├── backend/
-│   ├── app/
-│   │   ├── Http/Controllers/     # AuthController, TaskController
-│   │   ├── Http/Middleware/      # CheckRole middleware
-│   │   └── Models/               # User, Task (Eloquent)
-│   ├── database/
-│   │   ├── migrations/           # Optimized with indexes
-│   │   └── seeders/              # DatabaseSeeder
-│   ├── routes/
-│   │   └── api.php               # API route definitions
-│   ├── config/
-│   │   └── auth.php              # JWT auth configuration
-│   ├── bootstrap/
-│   │   └── app.php               # CORS middleware registration
-│   ├── .env
-│   ├── composer.json
-│   └── artisan
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/           # Navbar, Sidebar
-│   │   ├── pages/                # Login, Register, Dashboard, Tasks, TaskForm
-│   │   ├── context/              # AuthContext
-│   │   ├── services/             # API service layer
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── .env
-│   └── package.json
-│
-└── GOQii Task Manager - Laravel 12 JWT API.postman_collection.json
-```
-
-### Setup Instructions
-
-```bash
-# 1. Clone & navigate
-cd PHPWithReact
-
-# 2. Backend setup
-cd backend
-composer install
-composer require php-open-source-saver/jwt-auth
-composer require fruitcake/laravel-cors
-php artisan vendor:publish --provider="PHPOpenSourceSaver\JWTAuth\Providers\LaravelServiceProvider"
-php artisan jwt:secret
-cp .env.example .env
-php artisan key:generate
-# Configure DB credentials in .env
-php artisan migrate --seed
-php artisan serve --host=0.0.0.0 --port=8000   # Runs on http://localhost:8000
-
-# 3. Frontend setup
-cd ../frontend
-npm install
-# Configure .env (VITE_API_URL=http://localhost:8000/api)
 npm run dev          # Runs on http://localhost:5173
 ```
 
@@ -335,19 +271,15 @@ I have theoretical knowledge and have studied deployment strategies for both **A
 #### AWS Deployment Knowledge
 
 - **EC2** — Launch Linux instances, configure security groups, install LAMP/LEMP stack
-- **RDS** — Managed MySQL/PostgreSQL with automated backups
-- **S3** — Static asset storage for React build files
-- **Route 53** — Domain management and DNS routing
-- **Elastic Beanstalk** — Platform-as-a-Service for PHP/Node.js apps
-- **CodePipeline / GitHub Actions** — CI/CD automation
+- **S3 Bucket** — Static asset storage for React build files
+- **GitHub Actions** — CI/CD automation
 
 #### GCP Deployment Knowledge
 
 - **Compute Engine** — VM instances for backend hosting
 - **Cloud SQL** — Managed MySQL/PostgreSQL
 - **Cloud Storage** — Static file hosting
-- **Cloud Run** — Serverless container deployment
-- **Cloud Build** — CI/CD pipeline
+
 
 ### Why It Was Not Deployed
 
@@ -368,23 +300,24 @@ Both **AWS** and **GCP** have recently changed their free-tier policies and veri
 - PHP 8.2+ & Composer (for PHPWithReact)
 - Git
 
-### Quick Start (PERN)
-
-```bash
-git clone https://github.com/AbulQasim123/GoqiiTaskManager.git
-cd GoqiiTaskManager/PERN/backend
-npm install && npm run dev
-cd ../frontend
-npm install && npm run dev
-```
 
 ### Quick Start (PHPWithReact)
 
 ```bash
-cd GoqiiTaskManager/PHPWithReact/backend
+cd Goqii/PHPWithReact/backend
 composer install
 php artisan migrate --seed
 php artisan serve
+cd ../frontend
+npm install && npm run dev
+```
+
+### Quick Start (PERN)
+
+```bash
+git clone https://github.com/AbulQasim123/Goqii.git
+cd Goqii/PERN/backend
+npm install && npm run dev
 cd ../frontend
 npm install && npm run dev
 ```
@@ -429,120 +362,19 @@ Both projects expose identical REST API endpoints:
 
 ---
 
-## 🗄️ Database Schema
+## Database Schema
 
-### Users Table
+The following ER diagram illustrates the database structure, tables, columns, primary keys, foreign keys, and relationships.
 
-```sql
-- id (PK)
-- name
-- email (unique, indexed)
-- password (hashed)
-- role (admin/user, indexed)
-- email_verified_at
-- remember_token
-- created_at / updated_at
-```
-
-### Tasks Table
-
-```sql
-- id (PK)
-- user_id (FK, indexed)
-- title
-- description
-- status
-- priority
-- due_date (indexed)
-- created_at / updated_at
-- Composite index: (user_id, status)
-```
-
-### Audit Logs Table _(PERN only)_
-
-```sql
-- id (PK)
-- user_id (FK)
-- action (login, logout, create, update, delete, etc.)
-- entity_type
-- entity_id
-- description
-- ip_address
-- created_at / updated_at
-```
-
-### Password Reset Tokens Table _(PERN only)_
-
-```sql
-- email (indexed)
-- token (hashed)
-- created_at (auto-expires after 60 min)
-```
+![Goqii Database ER Diagram](./docs/images/database-erd.png)
 
 ---
 
-## Project Structure
+## Project Architecture
 
-```
-GoqiiTaskManager/
-│
-├── PERN/                           # Node.js + Express + PostgreSQL + React
-│   ├── backend/                    # Express API
-│   │   ├── src/
-│   │   │   ├── config/
-│   │   │   ├── controllers/
-│   │   │   ├── middleware/
-│   │   │   ├── models/
-│   │   │   ├── routes/
-│   │   │   ├── utils/
-│   │   │   └── views/emails/
-│   │   ├── .env
-│   │   ├── server.js
-│   │   └── package.json
-│   ├── frontend/                   # React + Vite
-│   │   ├── src/
-│   │   │   ├── components/
-│   │   │   ├── pages/
-│   │   │   ├── context/
-│   │   │   ├── services/
-│   │   │   ├── App.jsx
-│   │   │   └── main.jsx
-│   │   ├── .env
-│   │   └── package.json
-│   ├── .env
-│   ├── README.md
-│   └── GOQii Task Manager - Laravel 12 JWT API.postman_collection.json
-│
-├── PHPWithReact/                   # Laravel 12 + MySQL + React
-│   ├── backend/                    # Laravel API
-│   │   ├── app/
-│   │   │   ├── Http/Controllers/
-│   │   │   ├── Http/Middleware/
-│   │   │   └── Models/
-│   │   ├── database/migrations/
-│   │   ├── database/seeders/
-│   │   ├── routes/api.php
-│   │   ├── config/
-│   │   ├── bootstrap/
-│   │   ├── .env
-│   │   ├── composer.json
-│   │   └── artisan
-│   ├── frontend/                   # React + Vite
-│   │   ├── src/
-│   │   │   ├── components/
-│   │   │   ├── pages/
-│   │   │   ├── context/
-│   │   │   ├── services/
-│   │   │   ├── App.jsx
-│   │   │   └── main.jsx
-│   │   ├── .env
-│   │   └── package.json
-│   ├── .env
-│   ├── README.md
-│   └── GOQii Task Manager - Laravel 12 JWT API.postman_collection.json
-│
-└── README.md                       # This file
-```
+The following diagram illustrates the overall project structure and architecture.
+
+![Goqii Project Architecture](./docs/images/project-architecture.png)
 
 ---
 
@@ -551,7 +383,7 @@ GoqiiTaskManager/
 **Abul Qasim**
 
 - GitHub: [@AbulQasim123](https://github.com/AbulQasim123)
-- Project: [GoqiiTaskManager](https://github.com/AbulQasim123/GoqiiTaskManager)
+- Project: [Goqii](https://github.com/AbulQasim123/Goqii)
 
 ---
 
