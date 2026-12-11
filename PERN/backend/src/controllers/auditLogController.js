@@ -1,53 +1,34 @@
-const { AuditLog, User } = require('../models');
-const { Op } = require('sequelize');
-const { paginated } = require('../utils/responseHelper');
+const auditLogService = require('../services/auditLogService');
+const { getPagination } = require('../utils/pagination');
 const asyncHandler = require('../utils/asyncHandler');
 
 const index = asyncHandler(async (req, res) => {
-	const page = parseInt(req.query.page, 10) || 1;
-	const perPage = parseInt(req.query.per_page, 10) || 15;
+    const { page, perPage } = getPagination(req.query, 15);
+    const { action, search, from_date, to_date } = req.query;
 
-	const where = {};
-	if (req.query.action) where.action = req.query.action;
-	if (req.query.search) where.description = { [Op.iLike]: `%${req.query.search}%` };
-	if (req.query.from_date || req.query.to_date) {
-		where.created_at = {};
-		if (req.query.from_date) where.created_at[Op.gte] = req.query.from_date;
-		if (req.query.to_date) where.created_at[Op.lte] = req.query.to_date;
-	}
+    const { rows, count } = await auditLogService.list({
+        action,
+        search,
+        fromDate: from_date,
+        toDate: to_date,
+        page,
+        perPage,
+    });
 
-	const { count, rows } = await AuditLog.findAndCountAll({
-		where,
-		include: [{
-			model: User,
-			as: 'user',
-			attributes: ['id', 'name', 'email'],
-		}],
-		order: [['created_at', 'DESC']],
-		limit: perPage,
-		offset: (page - 1) * perPage,
-	});
-
-	const lastPage = Math.ceil(count / perPage) || 1;
-
-	return res.json({
-		data: {
-			current_page: page,
-			data: rows,
-			per_page: perPage,
-			total: count,
-			last_page: lastPage,
-		},
-	});
+    res.json({
+        data: {
+            current_page: page,
+            data: rows,
+            per_page: perPage,
+            total: count,
+            last_page: Math.ceil(count / perPage) || 1,
+        },
+    });
 });
 
 const actions = asyncHandler(async (req, res) => {
-	const actions = await AuditLog.findAll({
-		attributes: [[require('sequelize').fn('DISTINCT', require('sequelize').col('action')), 'action']],
-		order: [['action', 'ASC']],
-		raw: true,
-	});
-	res.json({ data: actions.map(a => a.action) });
+    const data = await auditLogService.getActions();
+    res.json({ data });
 });
 
 module.exports = { index, actions };
