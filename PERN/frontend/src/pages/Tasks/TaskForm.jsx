@@ -61,11 +61,28 @@ const TaskForm = () => {
     const onSubmit = async (data) => {
         setSaving(true);
 
-        // Empty string ko null karo
+        // Date ko YYYY-MM-DD format mein normalize karo
+        const formatDate = (date) => {
+            if (!date) return null;
+
+            // MM/DD/YYYY ko handle karo
+            if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(date)) {
+                const [month, day, year] = date.split('/');
+                return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+            }
+
+            // Already YYYY-MM-DD
+            if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+                return date;
+            }
+
+            return null;
+        };
+
         const payload = {
             ...data,
-            description: data.description || null,
-            due_date: data.due_date || null,
+            description: data.description?.trim() || null,
+            due_date: formatDate(data.due_date),
         };
 
         try {
@@ -76,9 +93,11 @@ const TaskForm = () => {
                 await api.post('/tasks', payload);
                 showToast('Task created successfully', 'success');
             }
+
             navigate('/tasks');
         } catch (err) {
             const resData = err.response?.data;
+
             if (resData?.errors) {
                 const firstError = Object.values(resData.errors)[0]?.[0];
                 showToast(firstError || 'Save failed', 'error');

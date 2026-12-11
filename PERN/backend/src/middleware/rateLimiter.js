@@ -1,15 +1,20 @@
 const rateLimit = require('express-rate-limit');
+const { rateLimit: limits } = require('../config/env');
 
 const apiLimiter = rateLimit({
-    windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS, 10) || 15 * 60 * 1000,
-    max: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS, 10) || 100,
+    windowMs: limits.windowMs,
+    max: limits.max,
     message: { message: 'Too many requests from this IP, please try again later.' },
 });
 
+const authMinutes = Math.ceil(limits.auth.windowMs / 60000);
+
 const authLimiter = rateLimit({
-    windowMs: 60 * 1000,
-    max: 10,
-    message: { message: 'Too many authentication attempts, please try again after 15 minutes.' },
+    windowMs: limits.auth.windowMs,
+    max: limits.auth.max,
+    message: {
+        message: `Too many authentication attempts, please try again after ${authMinutes} minute${authMinutes > 1 ? 's' : ''}.`,
+    },
     skipSuccessfulRequests: true,
 });
 

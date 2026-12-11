@@ -1,18 +1,19 @@
 const nodemailer = require('nodemailer');
+const { mail } = require('./env');
 
 const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT) || 587,
-    secure: process.env.SMTP_SECURE === 'true',
+    host: mail.host,
+    port: mail.port,
+    secure: mail.secure,
     auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        user: mail.user,
+        pass: mail.pass,
     },
 });
 
 const sendEmail = async ({ to, subject, text, html }) => {
     return transporter.sendMail({
-        from: `"${process.env.MAIL_FROM_NAME}" <${process.env.MAIL_FROM_ADDRESS}>`,
+        from: `"${mail.fromName}" <${mail.fromAddress}>`,
         to,
         subject,
         text,

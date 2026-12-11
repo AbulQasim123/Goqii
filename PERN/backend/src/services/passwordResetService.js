@@ -6,6 +6,7 @@ const userRepository = require('../repositories/userRepository');
 const passwordResetRepository = require('../repositories/passwordResetRepository');
 const { sendEmail } = require('../config/mail');
 const ApiError = require('../utils/ApiError');
+const { frontendUrl } = require('../config/env');
 
 const TOKEN_EXPIRY_MINUTES = 60;
 const normalizeEmail = (email) => email.trim().toLowerCase();
@@ -24,7 +25,7 @@ const requestReset = async (email) => {
     await passwordResetRepository.create({ email: normalizedEmail, token: hashToken(rawToken) });
 
     const resetUrl =
-        `${process.env.FRONTEND_URL}/reset-password` +
+        `${frontendUrl}/reset-password` +
         `?token=${rawToken}` +
         `&email=${encodeURIComponent(normalizedEmail)}`;
 
