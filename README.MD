@@ -20,6 +20,22 @@ Based on the [GOQii Practical Assessment PDF](https://github.com/AbulQasim123/Go
 
 ---
 
+## Project Architecture
+
+The following diagram illustrates the overall project structure and architecture.
+
+![Goqii Project Architecture](./docs/images/project-architecture.png)
+
+---
+
+## Database Schema
+
+The following ER diagram illustrates the database structure, tables, columns, primary keys, foreign keys, and relationships.
+
+![Goqii Database ER Diagram](./docs/images/database-erd.png)
+
+---
+
 
 ## Project 1: PHPWithReact — Laravel 12 + MySQL
 
@@ -49,6 +65,9 @@ Based on the [GOQii Practical Assessment PDF](https://github.com/AbulQasim123/Go
 | **React Router DOM** | Client-side routing     |
 | **Axios**            | HTTP client             |
 | **Bootstrap 5**      | CSS framework           |
+| **Bootstrap Icons**  | Icon library            |
+| **React Hook Form**  | Form handling           |
+| **Yup**              | Form validation         |
 
 ### Key Features
 
@@ -337,6 +356,7 @@ Both projects expose identical REST API endpoints:
 | POST   | `/api/logout`          | Invalidate token                        |
 | POST   | `/api/refresh`         | Refresh JWT token _(PERN only)_         |
 | GET    | `/api/me`              | Get current user profile                |
+| POST   | `/api/profile`         | Update user profile                     |
 | POST   | `/api/forgot-password` | Request password reset _(PERN only)_    |
 | POST   | `/api/reset-password`  | Reset password with token _(PERN only)_ |
 
@@ -359,22 +379,6 @@ Both projects expose identical REST API endpoints:
 | GET    | `/api/audit-logs/actions` | Get available audit actions |
 
 > **Postman Collection:** Both folders include `GOQii Task Manager - Laravel 12 JWT API.postman_collection.json` for testing.
-
----
-
-## Database Schema
-
-The following ER diagram illustrates the database structure, tables, columns, primary keys, foreign keys, and relationships.
-
-![Goqii Database ER Diagram](./docs/images/database-erd.png)
-
----
-
-## Project Architecture
-
-The following diagram illustrates the overall project structure and architecture.
-
-![Goqii Project Architecture](./docs/images/project-architecture.png)
 
 ---
 
