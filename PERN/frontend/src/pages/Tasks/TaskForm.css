@@ -1,0 +1,151 @@
+
+/* ===== Task form page ===== */
+.tf-page {
+    --tf-border: #e8ebf0;
+    --tf-muted: #6b7280;
+    --tf-label: #334155;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+/* Header */
+.tf-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.tf-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    color: var(--tf-muted);
+    background: #fff;
+    border: 1px solid var(--tf-border);
+    border-radius: 10px;
+    transition: background 0.15s, color 0.15s;
+}
+
+.tf-back-btn:hover {
+    background: #f3f5f9;
+    color: #111827;
+}
+
+.tf-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.tf-subheading {
+    margin: 2px 0 0;
+    color: var(--tf-muted);
+    font-size: 0.9rem;
+}
+
+/* Card */
+.tf-card {
+    background: #fff;
+    border: 1px solid var(--tf-border);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+/* Fields */
+.tf-field {
+    margin-bottom: 16px;
+}
+
+.tf-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--tf-label);
+    font-size: 0.83rem;
+    font-weight: 650;
+}
+
+.tf-input {
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    border: 1px solid #dfe4ec;
+    border-radius: 10px;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tf-input::placeholder {
+    color: #94a3b8;
+}
+
+.tf-input:focus {
+    border-color: #93b4f8;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.tf-input.is-invalid {
+    border-color: #dc3545;
+}
+
+textarea.tf-input {
+    resize: vertical;
+}
+
+.tf-error {
+    margin-top: 4px;
+    color: #dc3545;
+    font-size: 0.8rem;
+}
+
+/* Two column row */
+.tf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+}
+
+/* Actions */
+.tf-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--tf-border);
+}
+
+.tf-btn {
+    min-height: 42px;
+    padding: 8px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Loading */
+.tf-loading {
+    display: flex;
+    justify-content: center;
+    padding: 64px 0;
+}
+
+@media (max-width: 575px) {
+    .tf-card {
+        padding: 18px;
+    }
+
+    .tf-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tf-actions {
+        flex-direction: column-reverse;
+    }
+
+    .tf-btn {
+        width: 100%;
+    }
+}

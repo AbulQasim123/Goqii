@@ -54,7 +54,7 @@ const store = asyncHandler(async (req, res) => {
         action: 'create',
         entityType: 'Task',
         entityId: task.id,
-        description: `Admin created task: ${task.title}`,
+        description: `Created task: ${task.title}`,
         newValues: task.toJSON(),
         ipAddress: req.ip,
     });

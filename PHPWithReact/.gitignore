@@ -1,0 +1,19 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+vendor/
+
+# Logs
+logs/
+*.log
+
+# Build
+dist/
+coverage/
+
+# OS files
+.DS_Store

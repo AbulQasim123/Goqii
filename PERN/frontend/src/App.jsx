@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 
@@ -6,15 +6,15 @@ import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 
 // Lazy loaded pages
-const Login = lazy(() => import('./pages/Login'));
-const Register = lazy(() => import('./pages/Register'));
-const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
-const ResetPassword = lazy(() => import('./pages/ResetPassword'));
-const Dashboard = lazy(() => import('./pages/Dashboard'));
-const Tasks = lazy(() => import('./pages/Tasks'));
-const TaskForm = lazy(() => import('./pages/TaskForm'));
-const AuditLog = lazy(() => import('./pages/AuditLog'));
-const Profile = lazy(() => import('./pages/Profile'));
+const Login = lazy(() => import('./pages/Auth/Login'));
+const Register = lazy(() => import('./pages/Auth/Register'));
+const Profile = lazy(() => import('./pages/Auth/Profile'));
+const ForgotPassword = lazy(() => import('./pages/Auth/ForgotPassword'));
+const ResetPassword = lazy(() => import('./pages/Auth/ResetPassword'));
+const Dashboard = lazy(() => import('./pages/Dashboard/Dashboard'));
+const Tasks = lazy(() => import('./pages/Tasks/Tasks'));
+const TaskForm = lazy(() => import('./pages/Tasks/TaskForm'));
+const AuditLog = lazy(() => import('./pages/AuditLog/AuditLog'));
 
 const Loading = () => (
     <div className="text-center py-5">
